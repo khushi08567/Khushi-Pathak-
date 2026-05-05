@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Khushi Pathak</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .about-hero {
+      padding: 160px 6% 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    /* Profile card */
+    .profile-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: sticky;
+      top: 90px;
+    }
+
+    .profile-img-wrap {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.5s ease;
+    }
+
+    .profile-card:hover .profile-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .profile-img-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(transparent, var(--bg-secondary));
+    }
+
+    .profile-info {
+      padding: 24px;
+    }
+
+    .profile-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .profile-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .profile-detail a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .profile-detail a:hover { color: var(--accent-cyan); }
+
+    /* About content */
+    .about-content {}
+
+    .about-bio {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 40px;
+    }
+
+    .about-bio strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Education */
+    .edu-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .edu-card {
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .edu-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .edu-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Skills */
+    .skills-section {
+      margin-bottom: 50px;
+    }
+
+    .skills-h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .skill-item {
+      margin-bottom: 18px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .skill-track {
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: var(--gradient);
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Tech chips */
+    .tech-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 50px;
+    }
+
+    .tech-chip {
+      padding: 7px 16px;
+      border-radius: 99px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .tech-chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0,212,255,0.06);
+    }
+
+    /* Internships */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .timeline-card {
+      padding: 20px 22px;
+      border-radius: var(--radius);
+    }
+
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .timeline-duration {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.2);
+      color: var(--accent-purple);
+      margin-bottom: 10px;
+    }
+
+    .timeline-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-points li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .timeline-points li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .profile-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">KP.</a>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="about-hero">
+      <div class="about-grid">
+
+        <!-- LEFT: Profile Card -->
+        <div class="reveal-left">
+          <div class="profile-card glass">
+            <div class="profile-img-wrap">
+              <img src="images/profile.jpg" alt="Khushi Pathak" />
+              <div class="profile-img-overlay"></div>
+            </div>
+            <div class="profile-info">
+              <div class="profile-name">Khushi Pathak</div>
+              <div class="profile-role">AI & ML Engineering Student</div>
+              <div class="profile-details">
+                <div class="profile-detail">
+                  <div class="detail-icon">📍</div>
+                  Dehradun, Uttarakhand, India
+                </div>
+                <div class="profile-detail">
+                  <div class="detail-icon">🎓</div>
+                  UPES Dehradun · 2023 – 2027
+                </div>
+                <div class="profile-detail">
+                  <div class="detail-icon">✉️</div>
+                  <a href="mailto:khushipathak.080@gmail.com">khushipathak.080@gmail.com</a>
+                </div>
+                <div class="profile-detail">
+                  <div class="detail-icon">📞</div>
+                  +91 7665846909
+                </div>
+                <div class="profile-detail">
+                  <div class="detail-icon">🔗</div>
+                  <a href="https://www.linkedin.com/in/khushi-pathak-733b53272/" target="_blank">LinkedIn Profile</a>
+                </div>
+                <div class="profile-detail">
+                  <div class="detail-icon">💻</div>
+                  <a href="https://github.com/khushi08567" target="_blank">GitHub Profile</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Content -->
+        <div class="about-content">
+
+          <div class="reveal">
+            <span class="section-label">About Me</span>
+            <h1 class="section-title">Passionate about<br><span class="gradient-text">Intelligent Systems</span></h1>
+            <div class="divider"></div>
+            <p class="about-bio">
+              I'm <strong>Khushi Pathak</strong>, a B.Tech CSE (AI & ML) student at UPES Dehradun with a genuine passion for building AI solutions that matter. From designing <strong>Federated Learning systems</strong> for IoT security to training <strong>YOLO-based object detection models</strong>, I thrive at the intersection of research and implementation.<br><br>
+              I qualified for the <strong>NCIIPC AI Grand Challenge</strong> at IIT Delhi — a national-level competition focused on cybersecurity and responsible AI innovation. I bring a blend of technical depth, research curiosity, and a hands-on mindset from my internship experiences across data analytics and tech operations.
+            </p>
+          </div>
+
+          <!-- Education -->
+          <div class="reveal">
+            <h2 class="skills-h3">🎓 Education</h2>
+            <div class="edu-cards">
+              <div class="edu-card glass">
+                <div class="edu-icon">🏫</div>
+                <div>
+                  <div class="edu-degree">B.Tech — CSE (AI & ML)</div>
+                  <div class="edu-school">UPES Dehradun</div>
+                  <div class="edu-meta">
+                    <span>📅 2023 – 2027</span>
+                    <span>CGPA: 7.89 (Y1) · 7.39 (Y2)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="edu-card glass">
+                <div class="edu-icon">📚</div>
+                <div>
+                  <div class="edu-degree">Class XII — CBSE</div>
+                  <div class="edu-school">2023</div>
+                  <div class="edu-meta"><span>69.8%</span></div>
+                </div>
+              </div>
+              <div class="edu-card glass">
+                <div class="edu-icon">📘</div>
+                <div>
+                  <div class="edu-degree">Class X — CBSE</div>
+                  <div class="edu-school">2021</div>
+                  <div class="edu-meta"><span>78.4%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="skills-section reveal">
+            <h2 class="skills-h3">⚡ Technical Skills</h2>
+            <div class="skill-item">
+              <div class="skill-header"><span>Python (ML & Data)</span><span>78%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Machine Learning</span><span>72%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="72"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Deep Learning / YOLO</span><span>65%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Data Analytics / MS Excel</span><span>80%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>C / C++</span><span>60%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="60"></div></div>
+            </div>
+          </div>
+
+          <!-- Tech chips -->
+          <div class="reveal">
+            <h2 class="skills-h3">🛠️ Tools & Platforms</h2>
+            <div class="tech-cloud">
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">C / C++</span>
+              <span class="tech-chip">SQL</span>
+              <span class="tech-chip">MS Excel</span>
+              <span class="tech-chip">WordPress</span>
+              <span class="tech-chip">Hugging Face</span>
+              <span class="tech-chip">ChatGPT API</span>
+              <span class="tech-chip">Gemini AI</span>
+              <span class="tech-chip">YOLO</span>
+              <span class="tech-chip">Federated Learning</span>
+              <span class="tech-chip">JSON / REST APIs</span>
+              <span class="tech-chip">Microsoft Azure</span>
+              <span class="tech-chip">Blockchain / Avalanche</span>
+              <span class="tech-chip">Git / GitHub</span>
+            </div>
+          </div>
+
+          <!-- Internships -->
+          <div class="reveal">
+            <h2 class="skills-h3">💼 Internship Experience</h2>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-card glass">
+                  <div class="timeline-role">Data & Dashboard Intern</div>
+                  <div class="timeline-company">ALTAIRCLUB, Dehradun</div>
+                  <span class="timeline-duration">8 Weeks</span>
+                  <ul class="timeline-points">
+                    <li>Managed hotel and supplier datasets to improve reporting accuracy</li>
+                    <li>Built dashboards for operational tracking and decision-making</li>
+                    <li>Assisted in sales communication and social media management</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-card glass">
+                  <div class="timeline-role">Technical Intern</div>
+                  <div class="timeline-company">BioPay</div>
+                  <span class="timeline-duration">1 Month</span>
+                  <ul class="timeline-points">
+                    <li>Assisted in technical operations and software support tasks</li>
+                    <li>System troubleshooting, documentation, and technical workflows</li>
+                    <li>Exposure to real-time business technology operations</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-card glass">
+                  <div class="timeline-role">Social Intern</div>
+                  <div class="timeline-company">Impetus NGO, Udaipur</div>
+                  <span class="timeline-duration">8 Weeks</span>
+                  <ul class="timeline-points">
+                    <li>Supported education programs for underprivileged communities</li>
+                    <li>Participated in food distribution, sanitation, and tree plantation drives</li>
+                    <li>Developed leadership and communication skills through fieldwork</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

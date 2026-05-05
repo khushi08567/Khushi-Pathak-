@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Khushi Pathak</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-hero {
+      padding: 150px 6% 100px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* LEFT */
+    .contact-left {}
+
+    .contact-tagline {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .contact-method:hover {
+      transform: translateX(6px);
+    }
+
+    .method-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .method-icon.cyan { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
+    .method-icon.purple { background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.2); }
+    .method-icon.pink { background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.2); }
+    .method-icon.green { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); }
+
+    .method-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .method-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Social row */
+    .socials-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .socials-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 99px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0,212,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT — Form */
+    .contact-form-card {
+      padding: 36px;
+      border-radius: var(--radius);
+    }
+
+    .form-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent-cyan);
+      background: rgba(0,212,255,0.04);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 0 30px rgba(0,212,255,0.2);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(0,212,255,0.4);
+    }
+
+    .form-submit:active { transform: translateY(0); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* SUCCESS STATE */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .form-success .success-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .form-success h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* AVAILABILITY BADGE */
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 99px;
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #22c55e;
+      margin-bottom: 20px;
+    }
+
+    .avail-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">KP.</a>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="contact-hero">
+
+      <div class="section-header reveal">
+        <span class="section-label">Let's Connect</span>
+        <h1 class="section-title">Get In <span class="gradient-text">Touch</span></h1>
+        <div class="divider"></div>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- LEFT -->
+        <div class="contact-left reveal-left">
+          <div class="availability">
+            <div class="avail-dot"></div>
+            Available for Internships & Opportunities
+          </div>
+
+          <p class="contact-tagline">
+            I'm a B.Tech AI & ML student actively seeking <strong style="color:var(--text-primary)">internships, research collaborations, and project opportunities</strong>. Whether you have a role in mind or just want to connect — I'd love to hear from you!
+          </p>
+
+          <div class="contact-methods">
+            <a href="mailto:khushipathak.080@gmail.com" class="contact-method glass">
+              <div class="method-icon cyan">✉️</div>
+              <div>
+                <div class="method-label">Email</div>
+                <div class="method-value">khushipathak.080@gmail.com</div>
+              </div>
+            </a>
+            <a href="tel:+917665846909" class="contact-method glass">
+              <div class="method-icon purple">📞</div>
+              <div>
+                <div class="method-label">Phone</div>
+                <div class="method-value">+91 7665846909</div>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/khushi-pathak-733b53272/" target="_blank" class="contact-method glass">
+              <div class="method-icon pink">🔗</div>
+              <div>
+                <div class="method-label">LinkedIn</div>
+                <div class="method-value">khushi-pathak-733b53272</div>
+              </div>
+            </a>
+            <div class="contact-method glass">
+              <div class="method-icon green">📍</div>
+              <div>
+                <div class="method-label">Location</div>
+                <div class="method-value">Dehradun, Uttarakhand, India</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="socials-label">Find me on</div>
+          <div class="socials-row">
+            <a href="https://github.com/khushi08567" target="_blank" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/khushi-pathak-733b53272/" target="_blank" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="reveal-right">
+          <div class="contact-form-card glass">
+            <div id="form-wrap">
+              <div class="form-title">Send me a message 👋</div>
+              <div class="form-subtitle">I'll get back to you within 24 hours.</div>
+
+              <form id="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fname">First Name</label>
+                    <input type="text" id="fname" class="form-input" placeholder="Priya" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lname">Last Name</label>
+                    <input type="text" id="lname" class="form-input" placeholder="Sharma" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" class="form-input" placeholder="priya@company.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="subject">Subject</label>
+                  <input type="text" id="subject" class="form-input" placeholder="Internship Opportunity / Collaboration" required />
+                </div>
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea id="message" class="form-textarea" placeholder="Hi Khushi, I'd love to connect about..." required></textarea>
+                </div>
+                <button type="submit" class="form-submit">
+                  Send Message →
+                </button>
+                <p class="form-note">🔒 Your information is kept private and never shared.</p>
+              </form>
+            </div>
+
+            <div class="form-success" id="form-success">
+              <span class="success-icon">🎉</span>
+              <h3>Message Sent!</h3>
+              <p>Thanks for reaching out. I'll get back to you as soon as possible!</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('form-wrap').style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

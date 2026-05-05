@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Khushi Pathak</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .projects-hero {
+      padding: 150px 6% 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .filter-tab {
+      padding: 8px 20px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-tab:hover {
+      border-color: rgba(0,212,255,0.3);
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: rgba(0,212,255,0.1);
+      border-color: rgba(0,212,255,0.4);
+      color: var(--accent-cyan);
+    }
+
+    /* PROJECTS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .project-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .project-header {
+      padding: 28px 28px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .project-link {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 0.85rem;
+    }
+
+    .project-link:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0,212,255,0.08);
+    }
+
+    .project-body {
+      padding: 0 28px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* FEATURED BANNER */
+    .featured-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(139,92,246,0.15));
+      border: 1px solid rgba(0,212,255,0.25);
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+
+    /* RESEARCH SECTION */
+    .research-card {
+      padding: 36px;
+      border-radius: var(--radius);
+      margin-bottom: 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .research-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(236,72,153,0.1);
+      border: 1px solid rgba(236,72,153,0.25);
+      color: var(--accent-pink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .research-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .research-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .research-img-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .research-img-circle {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(236,72,153,0.3);
+      box-shadow: 0 0 40px rgba(236,72,153,0.15);
+    }
+
+    .research-img-circle img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* CERTIFICATIONS */
+    .certs-section { margin-bottom: 80px; }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .cert-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .cert-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.2);
+    }
+
+    .cert-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .cert-org {
+      font-size: 0.8rem;
+      color: var(--accent-purple);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .cert-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .research-card { grid-template-columns: 1fr; }
+      .research-img-col { order: -1; }
+      .research-img-circle { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">KP.</a>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="projects-hero">
+
+      <!-- HEADER -->
+      <div class="section-header reveal">
+        <span class="section-label">My Work</span>
+        <h1 class="section-title">Projects &amp; <span class="gradient-text">Research</span></h1>
+        <div class="divider"></div>
+        <p class="section-subtitle">A collection of projects spanning AI, Machine Learning, Deep Learning, and Software Engineering.</p>
+      </div>
+
+      <!-- RESEARCH PAPER FEATURED -->
+      <div class="research-card glass reveal" style="border-color: rgba(236,72,153,0.2);">
+        <div>
+          <div class="research-tag">⭐ Research Paper</div>
+          <h2 class="research-title">Robust Intrusion Detection under Adversarial Machine Learning Threats</h2>
+          <p class="research-desc">
+            Researched secure intrusion detection models designed to be resistant to adversarial attacks. Explored robustness techniques, federated learning architectures, and cybersecurity defense methods for modern AI-based threat detection systems.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag pink">Cybersecurity</span>
+            <span class="tag purple">Federated Learning</span>
+            <span class="tag">Adversarial ML</span>
+          </div>
+        </div>
+        <div class="research-img-col">
+          <div class="research-img-circle">
+            <img src="images/iit-delhi.jpg" alt="IIT Delhi" />
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS GRID -->
+      <div class="section-header reveal">
+        <span class="section-label">All Projects</span>
+        <h2 class="section-title">What I've <span class="gradient-text">Built</span></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card glass reveal" data-delay="0">
+          <div class="project-header">
+            <div class="project-icon">🛡️</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="featured-banner">⭐ Minor Project</div>
+            <h3 class="project-title">Federated Learning for Smart IoT with Intrusion Detection</h3>
+            <p class="project-desc">Developed a decentralized ML-based IDS for smart IoT networks. Used Federated Learning for privacy-preserving collaborative training focused on cybersecurity for smart energy environments.</p>
+            <div class="project-tags">
+              <span class="tag">Federated Learning</span>
+              <span class="tag purple">IoT Security</span>
+              <span class="tag pink">IDS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass reveal" data-delay="100">
+          <div class="project-header">
+            <div class="project-icon">👁️</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Real-Time Object Detection using YOLO</h3>
+            <p class="project-desc">Built an object detection model using YOLO architecture. Applied real-world image detection with bounding boxes and multi-class classification on live video streams.</p>
+            <div class="project-tags">
+              <span class="tag">Deep Learning</span>
+              <span class="tag purple">YOLO</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass reveal" data-delay="200">
+          <div class="project-header">
+            <div class="project-icon">❤️</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Life Expectancy Prediction Model</h3>
+            <p class="project-desc">Built ML models to predict life expectancy using healthcare and socio-economic datasets. Applied data preprocessing, regression models, and evaluation metrics for accuracy analysis.</p>
+            <div class="project-tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag purple">Regression</span>
+              <span class="tag pink">Healthcare</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass reveal" data-delay="0">
+          <div class="project-header">
+            <div class="project-icon">🌿</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Environmental Volunteer Finder Application</h3>
+            <p class="project-desc">A Python-based application connecting users with environmental NGOs and volunteering opportunities. Features include search, registration, and participation tracking.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag purple">Social Impact</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass reveal" data-delay="100">
+          <div class="project-header">
+            <div class="project-icon">🤖</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Database Interface for LabVIEW Robotics Control</h3>
+            <p class="project-desc">Designed a database-driven interface for robotics control systems using DBMS concepts. Improved structured data handling and control process efficiency.</p>
+            <div class="project-tags">
+              <span class="tag">DBMS</span>
+              <span class="tag purple">Robotics</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass reveal" data-delay="200">
+          <div class="project-header">
+            <div class="project-icon">📚</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Library Management System</h3>
+            <p class="project-desc">Developed a complete library system using Python OOP principles including issue/return books, user records management, and fine calculation module.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag purple">OOP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass reveal" data-delay="0">
+          <div class="project-header">
+            <div class="project-icon">🕐</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Employee Attendance System</h3>
+            <p class="project-desc">Designed an attendance management system using rapid development methodologies. Focused on requirement analysis, UI planning, testing, and deployment workflow.</p>
+            <div class="project-tags">
+              <span class="tag">Software Engineering</span>
+              <span class="tag purple">SDLC</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="certs-section">
+        <div class="section-header reveal">
+          <span class="section-label">Credentials</span>
+          <h2 class="section-title">Certifications &amp; <span class="gradient-text">Achievements</span></h2>
+          <div class="divider"></div>
+        </div>
+        <div class="certs-grid">
+          <div class="cert-card glass reveal" data-delay="0">
+            <div class="cert-icon">🏆</div>
+            <div>
+              <div class="cert-title">NCIIPC AI Grand Challenge Qualifier</div>
+              <div class="cert-org">IIT Delhi AI Dev Program</div>
+              <div class="cert-date">National Level • Cybersecurity & Responsible AI</div>
+            </div>
+          </div>
+          <div class="cert-card glass reveal" data-delay="80">
+            <div class="cert-icon">☁️</div>
+            <div>
+              <div class="cert-title">Cloud Computing using Microsoft Azure</div>
+              <div class="cert-org">Cognizance, IIT Roorkee</div>
+              <div class="cert-date">Mar 2024 • Azure tools & cloud infrastructure</div>
+            </div>
+          </div>
+          <div class="cert-card glass reveal" data-delay="160">
+            <div class="cert-icon">⛓️</div>
+            <div>
+              <div class="cert-title">Blockchain Technology by Avalanche</div>
+              <div class="cert-org">Cognizance, IIT Roorkee</div>
+              <div class="cert-date">Mar 2024 • Smart contracts & dApps</div>
+            </div>
+          </div>
+          <div class="cert-card glass reveal" data-delay="240">
+            <div class="cert-icon">🤖</div>
+            <div>
+              <div class="cert-title">Be10x AI Tools Accelerator Program</div>
+              <div class="cert-org">Be10x</div>
+              <div class="cert-date">ChatGPT, Gemini, prompt engineering</div>
+            </div>
+          </div>
+          <div class="cert-card glass reveal" data-delay="320">
+            <div class="cert-icon">🌐</div>
+            <div>
+              <div class="cert-title">WordPress Web Development using AI Tools</div>
+              <div class="cert-org">Udemy</div>
+              <div class="cert-date">Website design, SEO, AI-assisted development</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

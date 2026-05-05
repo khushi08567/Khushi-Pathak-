@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushi Pathak — AI & ML Engineer</title>
+  <meta name="description" content="Portfolio of Khushi Pathak — BTech CSE (AI & ML) student, ML Developer, Researcher." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* HOME SPECIFIC */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 6%;
+      padding-top: var(--nav-height);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 8px; height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .hero-eyebrow span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .hero-role {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 600;
+      margin-bottom: 24px;
+      min-height: 2.2rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .hero-socials {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0,212,255,0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,212,255,0.15);
+    }
+
+    /* IMAGE SIDE */
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-image-ring {
+      position: relative;
+      width: 380px; height: 380px;
+    }
+
+    .hero-image-ring::before {
+      content: '';
+      position: absolute; inset: -3px;
+      border-radius: 50%;
+      background: var(--gradient);
+      z-index: -1;
+      animation: rotate 6s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-image-ring::after {
+      content: '';
+      position: absolute; inset: -20px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0,212,255,0.2);
+      animation: rotate 15s linear infinite reverse;
+    }
+
+    .hero-img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--bg-primary);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 10px; right: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(6,6,15,0.9);
+      border: 1px solid rgba(0,212,255,0.3);
+      backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    /* STATS */
+    .stats-section {
+      padding: 60px 6%;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* HIGHLIGHTS */
+    .highlights-section {
+      padding: 80px 6%;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .highlight-card {
+      padding: 32px 28px;
+      border-radius: var(--radius);
+    }
+
+    .highlight-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.15);
+    }
+
+    .highlight-icon.purple {
+      background: rgba(139,92,246,0.08);
+      border-color: rgba(139,92,246,0.15);
+    }
+
+    .highlight-icon.pink {
+      background: rgba(236,72,153,0.08);
+      border-color: rgba(236,72,153,0.15);
+    }
+
+    .highlight-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .highlight-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-image-wrap { order: -1; }
+      .hero-image-ring { width: 260px; height: 260px; }
+      .hero-btns, .hero-socials { justify-content: center; }
+      .hero-desc { margin: 0 auto 36px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .highlights-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">KP.</a>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <div class="hero-eyebrow-dot"></div>
+            <span>Available for Opportunities</span>
+          </div>
+          <h1 class="hero-name">
+            Khushi<br><span class="gradient-text">Pathak</span>
+          </h1>
+          <div class="hero-role gradient-text" id="typewriter"></div>
+          <p class="hero-desc">
+            B.Tech CSE (AI & ML) student at UPES Dehradun with hands-on experience in Machine Learning, Deep Learning, Federated Learning & Cybersecurity Research. Qualified for NCIIPC AI Grand Challenge at IIT Delhi.
+          </p>
+          <div class="hero-btns">
+            <a href="projects.html" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 13 9 20 9"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7"/></svg>
+              View Projects
+            </a>
+            <a href="contact.html" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Get In Touch
+            </a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/khushi-pathak-733b53272/" target="_blank" class="social-link" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/khushi08567" target="_blank" class="social-link" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="mailto:khushipathak.080@gmail.com" class="social-link" title="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <div class="hero-image-ring">
+            <img src="images/profile.jpg" alt="Khushi Pathak" class="hero-img" />
+            <div class="hero-badge">🎓 UPES Dehradun • 2027</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card glass reveal" data-delay="0">
+          <div class="stat-number"><span class="counter" data-target="8" data-suffix="+">0+</span></div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-card glass reveal" data-delay="100">
+          <div class="stat-number"><span class="counter" data-target="3" data-suffix="+">0+</span></div>
+          <div class="stat-label">Internships</div>
+        </div>
+        <div class="stat-card glass reveal" data-delay="200">
+          <div class="stat-number"><span class="counter" data-target="5" data-suffix="+">0+</span></div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-card glass reveal" data-delay="300">
+          <div class="stat-number"><span class="counter" data-target="1" data-suffix="">0</span></div>
+          <div class="stat-label">Research Paper</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="highlights-section">
+      <div style="max-width:1200px; margin:0 auto;">
+        <div class="section-header reveal">
+          <span class="section-label">What I Do</span>
+          <h2 class="section-title">Areas of Expertise</h2>
+          <div class="divider"></div>
+          <p class="section-subtitle">Passionate about building intelligent systems that solve real-world problems.</p>
+        </div>
+        <div class="highlights-grid">
+          <div class="highlight-card glass reveal" data-delay="0">
+            <div class="highlight-icon">🤖</div>
+            <h3>Machine Learning & AI</h3>
+            <p>Building predictive models, working with ML pipelines, and exploring deep learning architectures including YOLO and federated systems.</p>
+          </div>
+          <div class="highlight-card glass reveal" data-delay="120">
+            <div class="highlight-icon purple">🛡️</div>
+            <h3>Cybersecurity Research</h3>
+            <p>Researching adversarial machine learning threats, intrusion detection systems, and privacy-preserving AI for smart IoT environments.</p>
+          </div>
+          <div class="highlight-card glass reveal" data-delay="240">
+            <div class="highlight-icon pink">📊</div>
+            <h3>Data & Dashboard Analytics</h3>
+            <p>Creating actionable dashboards with MS Excel, working with datasets for insights, and managing structured data for operational decision-making.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Typewriter for roles
+    const roles = ['AI & ML Developer', 'Deep Learning Enthusiast', 'Cybersecurity Researcher', 'Data Analyst'];
+    let roleIdx = 0;
+    const tw = document.getElementById('typewriter');
+    function nextRole() {
+      typeWriter(tw, roles[roleIdx], 55, () => {
+        setTimeout(() => {
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(nextRole, 300);
+        }, 2000);
+      });
+    }
+    window.addEventListener('load', nextRole);
+  </script>
+</body>
+</html>
