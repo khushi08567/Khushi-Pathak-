@@ -137,7 +137,7 @@ function animateCounter(el) {
   const timer = setInterval(() => {
     current += step;
     if (current >= target) { current = target; clearInterval(timer); }
-    el.textContent = Math.floor(current) + (el.dataset.suffix || '');
+    el.textContent = (el.dataset.prefix || '') + Math.floor(current) + (el.dataset.suffix || '');
   }, 16);
 }
 
@@ -171,8 +171,35 @@ function initCounters() {
   });
 })();
 
+// ===== THEME TOGGLE =====
+function initTheme() {
+  const toggleBtn = document.querySelector('.theme-toggle');
+  if (!toggleBtn) return;
+  
+  const currentTheme = localStorage.getItem('theme');
+  if (currentTheme === 'light') {
+    document.body.classList.add('light-theme');
+    toggleBtn.innerHTML = '🌙';
+  } else {
+    toggleBtn.innerHTML = '☀️';
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    let theme = 'dark';
+    if (document.body.classList.contains('light-theme')) {
+      theme = 'light';
+      toggleBtn.innerHTML = '🌙';
+    } else {
+      toggleBtn.innerHTML = '☀️';
+    }
+    localStorage.setItem('theme', theme);
+  });
+}
+
 // Init on DOM load
 document.addEventListener('DOMContentLoaded', () => {
   initSkillBars();
   initCounters();
+  initTheme();
 });

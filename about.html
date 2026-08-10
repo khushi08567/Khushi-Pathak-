@@ -103,8 +103,6 @@
     .profile-detail a:hover { color: var(--accent-cyan); }
 
     /* About content */
-    .about-content {}
-
     .about-bio {
       font-size: 1rem;
       color: var(--text-secondary);
@@ -163,7 +161,7 @@
       flex-wrap: wrap;
     }
 
-    /* Skills */
+    /* Grouped Skills Tier Grid */
     .skills-section {
       margin-bottom: 50px;
     }
@@ -176,60 +174,55 @@
       color: var(--text-primary);
     }
 
-    .skill-item {
-      margin-bottom: 18px;
+    .skills-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
     }
 
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+    .skills-tier-card {
+      padding: 24px;
+      border-radius: var(--radius);
     }
 
-    .skill-track {
-      height: 6px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      height: 100%;
-      width: 0;
-      border-radius: 99px;
-      background: var(--gradient);
-      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Tech chips */
-    .tech-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 50px;
-    }
-
-    .tech-chip {
-      padding: 7px 16px;
-      border-radius: 99px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: var(--transition);
-    }
-
-    .tech-chip:hover {
-      border-color: var(--accent-cyan);
+    .skills-tier-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--accent-cyan);
-      background: rgba(0,212,255,0.06);
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 8px;
     }
 
-    /* Internships */
+    .skills-tier-card:nth-child(2) .skills-tier-title {
+      color: var(--accent-purple);
+    }
+
+    .skills-tier-card:nth-child(3) .skills-tier-title {
+      color: var(--accent-pink);
+    }
+
+    .skills-tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skills-tier-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .skills-tier-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Internships Timeline */
     .timeline {
       position: relative;
       padding-left: 24px;
@@ -258,24 +251,33 @@
       box-shadow: 0 0 10px var(--accent-cyan);
     }
 
+    .timeline-item:nth-child(2)::before {
+      background: var(--accent-purple);
+      box-shadow: 0 0 10px var(--accent-purple);
+    }
+
     .timeline-card {
-      padding: 20px 22px;
+      padding: 22px 24px;
       border-radius: var(--radius);
     }
 
     .timeline-role {
       font-family: 'Syne', sans-serif;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .timeline-company {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--accent-cyan);
       font-weight: 500;
       margin-bottom: 8px;
+    }
+
+    .timeline-item:nth-child(2) .timeline-company {
+      color: var(--accent-purple);
     }
 
     .timeline-duration {
@@ -287,14 +289,14 @@
       background: rgba(139,92,246,0.1);
       border: 1px solid rgba(139,92,246,0.2);
       color: var(--accent-purple);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .timeline-points {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .timeline-points li {
@@ -316,6 +318,7 @@
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; }
       .profile-card { position: static; }
+      .skills-tier-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -324,17 +327,23 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
+  <!-- NAVBAR -->
   <nav class="navbar">
     <a href="index.html" class="nav-logo">KP.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="resume.pdf" download class="btn btn-outline nav-resume-btn">Resume 📥</a>
+      <button class="theme-toggle" aria-label="Toggle Theme"></button>
+    </div>
     <button class="nav-hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
-    </ul>
   </nav>
 
   <div class="page-wrapper">
@@ -370,11 +379,11 @@
                 </div>
                 <div class="profile-detail">
                   <div class="detail-icon">🔗</div>
-                  <a href="https://www.linkedin.com/in/khushi-pathak-733b53272/" target="_blank">LinkedIn Profile</a>
+                  <a href="https://linkedin.com/in/khushi-pathak" target="_blank">linkedin.com/in/khushi-pathak</a>
                 </div>
                 <div class="profile-detail">
                   <div class="detail-icon">💻</div>
-                  <a href="https://github.com/khushi08567" target="_blank">GitHub Profile</a>
+                  <a href="https://github.com/khushi08567" target="_blank">github.com/khushi08567</a>
                 </div>
               </div>
             </div>
@@ -386,11 +395,11 @@
 
           <div class="reveal">
             <span class="section-label">About Me</span>
-            <h1 class="section-title">Passionate about<br><span class="gradient-text">Intelligent Systems</span></h1>
+            <h1 class="section-title">Bridging AI Research<br><span class="gradient-text">&amp; Engineering</span></h1>
             <div class="divider"></div>
             <p class="about-bio">
-              I'm <strong>Khushi Pathak</strong>, a B.Tech CSE (AI & ML) student at UPES Dehradun with a genuine passion for building AI solutions that matter. From designing <strong>Federated Learning systems</strong> for IoT security to training <strong>YOLO-based object detection models</strong>, I thrive at the intersection of research and implementation.<br><br>
-              I qualified for the <strong>NCIIPC AI Grand Challenge</strong> at IIT Delhi — a national-level competition focused on cybersecurity and responsible AI innovation. I bring a blend of technical depth, research curiosity, and a hands-on mindset from my internship experiences across data analytics and tech operations.
+              I'm a final-year <strong>B.Tech CSE (AI & ML) student at UPES Dehradun</strong> specializing in secure, production-ready machine learning models and robust full-stack applications. With a strong "building in public" ethos, I turn technical concepts into functional deployments, sharing documentation and architectures transparently.<br><br>
+              From training <strong>CNN-BiLSTM architectures</strong> for solar flare prediction to architecting a <strong>15-module enterprise system</strong> with role-based access controls, I focus on solving complex problems with high engineering specificity.
             </p>
           </div>
 
@@ -401,119 +410,140 @@
               <div class="edu-card glass">
                 <div class="edu-icon">🏫</div>
                 <div>
-                  <div class="edu-degree">B.Tech — CSE (AI & ML)</div>
-                  <div class="edu-school">UPES Dehradun</div>
+                  <div class="edu-degree">B.Tech — CSE (Specialization in AI & ML)</div>
+                  <div class="edu-school">University of Petroleum and Energy Studies (UPES), Dehradun</div>
                   <div class="edu-meta">
                     <span>📅 2023 – 2027</span>
-                    <span>CGPA: 7.89 (Y1) · 7.39 (Y2)</span>
+                    <span>CGPA: 8.2 / 10</span>
                   </div>
                 </div>
               </div>
               <div class="edu-card glass">
                 <div class="edu-icon">📚</div>
                 <div>
-                  <div class="edu-degree">Class XII — CBSE</div>
+                  <div class="edu-degree">Class XII (Senior Secondary) — CBSE</div>
                   <div class="edu-school">2023</div>
-                  <div class="edu-meta"><span>69.8%</span></div>
+                  <div class="edu-meta"><span>Percentage: 69.8%</span></div>
                 </div>
               </div>
               <div class="edu-card glass">
                 <div class="edu-icon">📘</div>
                 <div>
-                  <div class="edu-degree">Class X — CBSE</div>
+                  <div class="edu-degree">Class X (Secondary) — CBSE</div>
                   <div class="edu-school">2021</div>
-                  <div class="edu-meta"><span>78.4%</span></div>
+                  <div class="edu-meta"><span>Percentage: 78.4%</span></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Skills -->
+          <!-- Grouped Skills Tier Grid -->
           <div class="skills-section reveal">
-            <h2 class="skills-h3">⚡ Technical Skills</h2>
-            <div class="skill-item">
-              <div class="skill-header"><span>Python (ML & Data)</span><span>78%</span></div>
-              <div class="skill-track"><div class="skill-bar-fill" data-width="78"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>Machine Learning</span><span>72%</span></div>
-              <div class="skill-track"><div class="skill-bar-fill" data-width="72"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>Deep Learning / YOLO</span><span>65%</span></div>
-              <div class="skill-track"><div class="skill-bar-fill" data-width="65"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>Data Analytics / MS Excel</span><span>80%</span></div>
-              <div class="skill-track"><div class="skill-bar-fill" data-width="80"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-header"><span>C / C++</span><span>60%</span></div>
-              <div class="skill-track"><div class="skill-bar-fill" data-width="60"></div></div>
+            <h2 class="skills-h3">⚡ Core Technical Tiers</h2>
+            
+            <div class="skills-tier-grid">
+              
+              <!-- Tier 1: Core AI & ML -->
+              <div class="skills-tier-card glass">
+                <div class="skills-tier-title">Core AI &amp; ML</div>
+                <div class="skills-tier-list">
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🐍</span> Python</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🔥</span> PyTorch &amp; TensorFlow</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🧠</span> LLMs &amp; GenAI</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🛡️</span> Federated Learning</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">👁️</span> OpenCV &amp; YOLO</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">📈</span> Scikit-Learn</div>
+                </div>
+              </div>
+
+              <!-- Tier 2: Web & Tools -->
+              <div class="skills-tier-card glass">
+                <div class="skills-tier-title">Tools &amp; Web</div>
+                <div class="skills-tier-list">
+                  <div class="skills-tier-item"><span class="skills-tier-icon">⚛️</span> React.js &amp; Next.js</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🟢</span> Node.js &amp; Express</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🪺</span> NestJS &amp; REST APIs</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🗄️</span> MongoDB &amp; PostgreSQL</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">⚡</span> Upstash Redis</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">☁️</span> Vercel &amp; Render</div>
+                </div>
+              </div>
+
+              <!-- Tier 3: Differentiators -->
+              <div class="skills-tier-card glass">
+                <div class="skills-tier-title">Differentiators</div>
+                <div class="skills-tier-list">
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🌐</span> System Design</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">⚙️</span> MLOps Pipelines</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">📊</span> Tableau &amp; Excel</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🔐</span> JWT Security / Auth</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🐙</span> Git &amp; CI/CD</div>
+                  <div class="skills-tier-item"><span class="skills-tier-icon">🚀</span> Antigravity Agentic Dev</div>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          <!-- Tech chips -->
+          <!-- Experience / Internships Timeline -->
           <div class="reveal">
-            <h2 class="skills-h3">🛠️ Tools & Platforms</h2>
-            <div class="tech-cloud">
-              <span class="tech-chip">Python</span>
-              <span class="tech-chip">C / C++</span>
-              <span class="tech-chip">SQL</span>
-              <span class="tech-chip">MS Excel</span>
-              <span class="tech-chip">WordPress</span>
-              <span class="tech-chip">Hugging Face</span>
-              <span class="tech-chip">ChatGPT API</span>
-              <span class="tech-chip">Gemini AI</span>
-              <span class="tech-chip">YOLO</span>
-              <span class="tech-chip">Federated Learning</span>
-              <span class="tech-chip">JSON / REST APIs</span>
-              <span class="tech-chip">Microsoft Azure</span>
-              <span class="tech-chip">Blockchain / Avalanche</span>
-              <span class="tech-chip">Git / GitHub</span>
-            </div>
-          </div>
-
-          <!-- Internships -->
-          <div class="reveal">
-            <h2 class="skills-h3">💼 Internship Experience</h2>
+            <h2 class="skills-h3">💼 Professional Timeline</h2>
             <div class="timeline">
+              
+              <!-- XEBIA -->
+              <div class="timeline-item">
+                <div class="timeline-card glass">
+                  <div class="timeline-role">AI / ML Engineer Intern</div>
+                  <div class="timeline-company">Xebia (Remote)</div>
+                  <span class="timeline-duration">June 2026 – July 2026</span>
+                  <ul class="timeline-points">
+                    <li>Led the app development team for a cross-platform fitness application (FitAIX), coordinating modular architecture decisions and feature delivery cycles.</li>
+                    <li>Contributed to system architecture and full-stack development for multiple enterprise-scale web platforms, working across React, Next.js, NestJS, and REST API schemas.</li>
+                    <li>Leveraged AI-assisted development tools to accelerate coding workflows and utilized Tableau for data visualization, dashboarding, and operational reporting.</li>
+                    <li>Collaborated across cross-functional teams to design and deploy scalable, production-oriented system architectures.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- ALTAIRCLUB -->
               <div class="timeline-item">
                 <div class="timeline-card glass">
                   <div class="timeline-role">Data & Dashboard Intern</div>
                   <div class="timeline-company">ALTAIRCLUB, Dehradun</div>
                   <span class="timeline-duration">8 Weeks</span>
                   <ul class="timeline-points">
-                    <li>Managed hotel and supplier datasets to improve reporting accuracy</li>
-                    <li>Built dashboards for operational tracking and decision-making</li>
-                    <li>Assisted in sales communication and social media management</li>
+                    <li>Processed and structured complex hotel and supplier datasets, improving overall reporting accuracy by addressing anomalies.</li>
+                    <li>Designed interactive operational dashboards to track metrics and drive data-driven decision-making processes.</li>
+                    <li>Streamlined internal workflows and assisted technical and sales teams in fast-paced startup environments.</li>
                   </ul>
                 </div>
               </div>
+
+              <!-- BIOPAY -->
               <div class="timeline-item">
                 <div class="timeline-card glass">
                   <div class="timeline-role">Technical Intern</div>
                   <div class="timeline-company">BioPay</div>
                   <span class="timeline-duration">1 Month</span>
                   <ul class="timeline-points">
-                    <li>Assisted in technical operations and software support tasks</li>
-                    <li>System troubleshooting, documentation, and technical workflows</li>
-                    <li>Exposure to real-time business technology operations</li>
+                    <li>Provided technical support, workflow optimization, and system troubleshooting across internal software platforms.</li>
+                    <li>Documented system architectures and operational procedures to streamline onboarding and maintain technical standards.</li>
                   </ul>
                 </div>
               </div>
+
+              <!-- IMPETUS -->
               <div class="timeline-item">
                 <div class="timeline-card glass">
                   <div class="timeline-role">Social Intern</div>
                   <div class="timeline-company">Impetus NGO, Udaipur</div>
                   <span class="timeline-duration">8 Weeks</span>
                   <ul class="timeline-points">
-                    <li>Supported education programs for underprivileged communities</li>
-                    <li>Participated in food distribution, sanitation, and tree plantation drives</li>
-                    <li>Developed leadership and communication skills through fieldwork</li>
+                    <li>Directed community outreach, sanitation drives, and educational support programs, fostering key leadership and teamwork abilities.</li>
                   </ul>
                 </div>
               </div>
+
             </div>
           </div>
 
@@ -523,7 +553,7 @@
   </div>
 
   <footer>
-    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <p>© 2026 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>

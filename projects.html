@@ -7,23 +7,328 @@
   <link rel="stylesheet" href="css/style.css" />
   <style>
     .projects-hero {
-      padding: 150px 6% 60px;
+      padding: 140px 6% 60px;
       max-width: 1200px;
       margin: 0 auto;
     }
 
-    /* FILTER TABS */
+    /* SECTION ANCHORS */
+    .projects-section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .projects-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255,255,255,0.1), transparent);
+    }
+
+    /* DEEP CASE STUDY - SYNCRA */
+    .syncra-case-study {
+      padding: 40px;
+      margin-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .syncra-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .case-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .case-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .case-section-subtitle {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .case-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .case-bullets {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 24px;
+    }
+
+    .case-bullets li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .case-bullets li::before {
+      content: '⚡';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 24px;
+      background: rgba(0,212,255,0.03);
+      border: 1px solid rgba(0,212,255,0.1);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .metric-item {
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .metric-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    /* ARCHITECTURE DIAGRAM */
+    .arch-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px;
+      background: rgba(6,6,15,0.6);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .arch-title-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .arch-layer {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arch-node {
+      padding: 10px 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      flex: 1;
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .arch-node.highlight-cyan {
+      border-color: var(--accent-cyan);
+      background: rgba(0,212,255,0.05);
+      box-shadow: 0 0 15px rgba(0,212,255,0.15);
+    }
+
+    .arch-node.highlight-purple {
+      border-color: var(--accent-purple);
+      background: rgba(139,92,246,0.05);
+      box-shadow: 0 0 15px rgba(139,92,246,0.15);
+    }
+
+    .arch-node.highlight-pink {
+      border-color: var(--accent-pink);
+      background: rgba(236,72,153,0.05);
+      box-shadow: 0 0 15px rgba(236,72,153,0.15);
+    }
+
+    .arch-arrow {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1;
+      margin: -6px 0;
+    }
+
+    /* BEFORE / AFTER COMPONENT */
+    .sidebar-toggle-container {
+      margin-top: 24px;
+      background: rgba(6,6,15,0.6);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .sidebar-toggle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-toggle-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .sidebar-toggle-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sidebar-toggle-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .sidebar-toggle-btn.active {
+      background: rgba(0,212,255,0.1);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .sidebar-view {
+      display: none;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      font-family: monospace;
+      font-size: 0.72rem;
+      padding: 15px;
+      min-height: 120px;
+    }
+
+    .sidebar-view.active {
+      display: block;
+    }
+
+    .sidebar-view-before {
+      background: rgba(220,53,69,0.03);
+      border-color: rgba(220,53,69,0.15);
+      color: #f87171;
+    }
+
+    .sidebar-view-after {
+      background: rgba(16,185,129,0.03);
+      border-color: rgba(16,185,129,0.15);
+      color: #34d399;
+    }
+
+    .case-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* DETAILED CASE STUDIES */
+    .case-studies-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .case-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 480px;
+    }
+
+    .case-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .case-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .case-card-icon {
+      font-size: 1.8rem;
+    }
+
+    /* ALL PROJECTS GRID WITH FILTERS */
     .filter-tabs {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 50px;
+      margin-bottom: 30px;
     }
 
     .filter-tab {
-      padding: 8px 20px;
+      padding: 8px 18px;
       border-radius: 99px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -39,16 +344,15 @@
 
     .filter-tab.active {
       background: rgba(0,212,255,0.1);
-      border-color: rgba(0,212,255,0.4);
+      border-color: var(--accent-cyan);
       color: var(--accent-cyan);
     }
 
-    /* PROJECTS GRID */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 24px;
-      margin-bottom: 80px;
+      margin-bottom: 60px;
     }
 
     .project-card {
@@ -64,43 +368,15 @@
     }
 
     .project-header {
-      padding: 28px 28px 0;
+      padding: 24px 24px 0;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .project-icon {
-      font-size: 2rem;
-      line-height: 1;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 8px;
-    }
-
-    .project-link {
-      width: 34px; height: 34px;
-      border-radius: 9px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--glass-border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: var(--transition);
-      font-size: 0.85rem;
-    }
-
-    .project-link:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      background: rgba(0,212,255,0.08);
+      margin-bottom: 10px;
     }
 
     .project-body {
-      padding: 0 28px 28px;
+      padding: 0 24px 24px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -108,19 +384,18 @@
 
     .project-title {
       font-family: 'Syne', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 10px;
-      line-height: 1.3;
+      margin-bottom: 8px;
     }
 
     .project-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
-      line-height: 1.7;
+      line-height: 1.6;
       flex: 1;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .project-tags {
@@ -129,88 +404,10 @@
       gap: 6px;
     }
 
-    /* FEATURED BANNER */
-    .featured-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(139,92,246,0.15));
-      border: 1px solid rgba(0,212,255,0.25);
-      color: var(--accent-cyan);
-      margin-bottom: 12px;
+    /* CERTIFICATIONS & ACHIEVEMENTS */
+    .certs-section {
+      margin-bottom: 60px;
     }
-
-    /* RESEARCH SECTION */
-    .research-card {
-      padding: 36px;
-      border-radius: var(--radius);
-      margin-bottom: 80px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 30px;
-      align-items: center;
-    }
-
-    .research-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 99px;
-      background: rgba(236,72,153,0.1);
-      border: 1px solid rgba(236,72,153,0.25);
-      color: var(--accent-pink);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .research-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      line-height: 1.35;
-    }
-
-    .research-desc {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
-      margin-bottom: 20px;
-    }
-
-    .research-img-col {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .research-img-circle {
-      width: 180px; height: 180px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(236,72,153,0.3);
-      box-shadow: 0 0 40px rgba(236,72,153,0.15);
-    }
-
-    .research-img-circle img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    /* CERTIFICATIONS */
-    .certs-section { margin-bottom: 80px; }
 
     .certs-grid {
       display: grid;
@@ -227,10 +424,10 @@
     }
 
     .cert-icon {
-      width: 46px; height: 46px;
+      width: 44px; height: 44px;
       border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
       background: rgba(139,92,246,0.1);
       border: 1px solid rgba(139,92,246,0.2);
@@ -238,7 +435,7 @@
 
     .cert-title {
       font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 4px;
@@ -246,22 +443,74 @@
     }
 
     .cert-org {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--accent-purple);
       font-weight: 500;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .cert-date {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    @media (max-width: 768px) {
-      .projects-grid { grid-template-columns: 1fr; }
-      .research-card { grid-template-columns: 1fr; }
-      .research-img-col { order: -1; }
-      .research-img-circle { width: 120px; height: 120px; }
+    /* SCREENSHOT / HOVER GIF MECHANISM */
+    .project-visual-wrapper {
+      position: relative;
+      height: 160px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: #0d0d1e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .visual-static {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+
+    .visual-gif {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-visual-wrapper:hover .visual-static {
+      opacity: 0;
+    }
+
+    .project-visual-wrapper:hover .visual-gif {
+      opacity: 1;
+    }
+
+    .visual-fallback {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.6;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+      .syncra-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .case-studies-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -270,17 +519,23 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
+  <!-- NAVBAR -->
   <nav class="navbar">
     <a href="index.html" class="nav-logo">KP.</a>
-    <button class="nav-hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
     </ul>
+    <div class="nav-actions">
+      <a href="resume.pdf" download class="btn btn-outline nav-resume-btn">Resume 📥</a>
+      <button class="theme-toggle" aria-label="Toggle Theme"></button>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <div class="page-wrapper">
@@ -289,153 +544,385 @@
       <!-- HEADER -->
       <div class="section-header reveal">
         <span class="section-label">My Work</span>
-        <h1 class="section-title">Projects &amp; <span class="gradient-text">Research</span></h1>
+        <h1 class="section-title">Projects &amp; <span class="gradient-text">Case Studies</span></h1>
         <div class="divider"></div>
-        <p class="section-subtitle">A collection of projects spanning AI, Machine Learning, Deep Learning, and Software Engineering.</p>
+        <p class="section-subtitle">Detailed engineering breakdowns of major systems, emphasizing system design, machine learning pipelines, and impact metrics.</p>
       </div>
 
-      <!-- RESEARCH PAPER FEATURED -->
-      <div class="research-card glass reveal" style="border-color: rgba(236,72,153,0.2);">
-        <div>
-          <div class="research-tag">⭐ Research Paper</div>
-          <h2 class="research-title">Robust Intrusion Detection under Adversarial Machine Learning Threats</h2>
-          <p class="research-desc">
-            Researched secure intrusion detection models designed to be resistant to adversarial attacks. Explored robustness techniques, federated learning architectures, and cybersecurity defense methods for modern AI-based threat detection systems.
-          </p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <span class="tag pink">Cybersecurity</span>
-            <span class="tag purple">Federated Learning</span>
-            <span class="tag">Adversarial ML</span>
+      <!-- FLAGSHIP CASE STUDY: SYNCRA -->
+      <h2 class="projects-section-title reveal">⭐ Flagship Project</h2>
+      <div class="syncra-case-study glass reveal" style="border-color: rgba(0,212,255,0.25);">
+        <div class="syncra-grid">
+          
+          <!-- Column 1: Details -->
+          <div class="case-body">
+            <span class="featured-banner">Featured Flagship System</span>
+            <h3 class="case-title">Syncra Enterprise Workforce</h3>
+            <div class="case-meta">
+              <span class="tag">MongoDB</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">React / Next.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag purple">Upstash Redis</span>
+              <span class="tag pink">AI Ops Assistant</span>
+            </div>
+
+            <div class="case-section-subtitle">Problem</div>
+            <p>Enterprise workforce management platforms are highly fragmented, slow, and lack intelligent automation. This leads to operational bottlenecks and security vulnerabilities in role-based dynamic dashboard routing.</p>
+
+            <div class="case-section-subtitle">What Was Built</div>
+            <p>Architected and built Syncra, a 15-module Enterprise Workforce Management Platform with an integrated AI Operations Assistant, deployed on Vercel, Render, and MongoDB Atlas free-tier infrastructure.</p>
+
+            <div class="case-section-subtitle">My Contribution & Technical Highlights</div>
+            <ul class="case-bullets">
+              <li><strong>Secure Role-Based Access Control (RBAC):</strong> Designed a dynamic RBAC system spanning 6 stakeholder roles, securing API gateways and routes via JWT, Google, and LinkedIn OAuth.</li>
+              <li><strong>Interactive Sidebar Re-architecture:</strong> Refactored the dashboard menu to parse user claims dynamically, rendering only authorized modules and optimizing DOM footprint.</li>
+              <li><strong>Cohesive Design System:</strong> Built a complete frontend design system with custom page-transition animations and fluid dark/light modes using CSS variables.</li>
+              <li><strong>AI Operations Integration:</strong> Embedded an AI Ops assistant utilizing OpenAI and Anthropic models to automate task assignments and support tickets.</li>
+            </ul>
+
+            <div class="case-section-subtitle">Key Results & Performance Metrics</div>
+            <div class="case-metrics">
+              <div class="metric-item">
+                <div class="metric-val">15</div>
+                <div class="metric-lbl">Modules Shipped</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-val">100%</div>
+                <div class="metric-lbl">RBAC Gated</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-val">&lt; 150ms</div>
+                <div class="metric-lbl">API Response</div>
+              </div>
+            </div>
+
+            <div class="case-links">
+              <a href="https://github.com/khushi08567/Syncra-Workforce" target="_blank" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                Repository
+              </a>
+              <a href="https://syncra-workforce.vercel.app" target="_blank" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
           </div>
-        </div>
-        <div class="research-img-col">
-          <div class="research-img-circle">
-            <img src="images/iit-delhi.jpg" alt="IIT Delhi" />
+
+          <!-- Column 2: Diagrams / Visuals -->
+          <div>
+            <!-- System Architecture Diagram -->
+            <div class="arch-diagram">
+              <div class="arch-title-lbl">Syncra System Architecture</div>
+              
+              <div class="arch-layer">
+                <div class="arch-node highlight-cyan">Client (Next.js)</div>
+              </div>
+              <div class="arch-arrow">↓</div>
+              
+              <div class="arch-layer">
+                <div class="arch-node highlight-purple">API Gateway (JWT / RBAC)</div>
+              </div>
+              <div class="arch-arrow">↓</div>
+              
+              <div class="arch-layer">
+                <div class="arch-node">Express Service</div>
+                <div class="arch-node highlight-pink">AI Ops Engine</div>
+              </div>
+              <div class="arch-arrow">↓</div>
+              
+              <div class="arch-layer">
+                <div class="arch-node highlight-purple">Upstash Redis</div>
+                <div class="arch-node">MongoDB Atlas</div>
+              </div>
+            </div>
+
+            <!-- RBAC Before/After Sidebar Story -->
+            <div class="sidebar-toggle-container">
+              <div class="sidebar-toggle-header">
+                <div class="sidebar-toggle-title">Sidebar Design Re-architecture</div>
+                <div class="sidebar-toggle-btns">
+                  <button class="sidebar-toggle-btn active" onclick="toggleSidebarView('before')">Before</button>
+                  <button class="sidebar-toggle-btn" onclick="toggleSidebarView('after')">After</button>
+                </div>
+              </div>
+              
+              <div id="sidebar-before" class="sidebar-view sidebar-view-before active">
+                // CLUTTERED STATIC VIEW<br>
+                &lt;ul class="nav"&gt;<br>
+                &nbsp;&nbsp;&lt;li&gt;Admin Dashboard (visible to all, throws 401)&lt;/li&gt;<br>
+                &nbsp;&nbsp;&lt;li&gt;Billing Systems (clutters engineering view)&lt;/li&gt;<br>
+                &nbsp;&nbsp;&lt;li&gt;Employee Records (flat, un-gated HTML)&lt;/li&gt;<br>
+                &lt;/ul&gt;
+              </div>
+              
+              <div id="sidebar-after" class="sidebar-view sidebar-view-after">
+                // GATED DYNAMIC ROUTING (RBAC)<br>
+                const routes = user.claims.modules.map(mod =&gt; (<br>
+                &nbsp;&nbsp;&lt;SidebarItem key={mod.id} path={mod.route} /&gt;<br>
+                ));<br>
+                // Renders only the 15 modules approved for user claim.
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
 
-      <!-- PROJECTS GRID -->
+      <!-- CORE PROJECTS CASE STUDIES -->
+      <h2 class="projects-section-title reveal">🚀 Core Projects</h2>
+      <div class="case-studies-grid">
+        
+        <!-- CASE STUDY: FITAIX -->
+        <div class="case-card glass reveal">
+          <div class="case-card-header">
+            <div>
+              <span class="tag">React Native</span>
+              <span class="tag purple">NestJS</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+            <div class="case-card-icon">💪</div>
+          </div>
+          <div>
+            <h3 class="case-card-title">FitAIX — Cross-Platform Fitness App</h3>
+            <p class="case-section-subtitle">Problem</p>
+            <p class="project-desc">Fitness apps often lack unified local metric tracking and personalized plans integrated with calendar scheduling, causing user friction and low retention.</p>
+            
+            <p class="case-section-subtitle">What Was Built & Her Contribution</p>
+            <p class="project-desc">Led the app development team for this cross-platform fitness app. Coordinated architectural choices and API boundaries. Designed the backend schema and NestJS endpoints to handle secure BMI calculations, workout schedules, and calorie intake estimation logs.</p>
+            
+            <p class="case-section-subtitle">Specific Metric / Impact</p>
+            <p class="project-desc"><strong>Completed key metrics module:</strong> Integrated robust real-time tracking (BMI, calorie calculations) with planned calendar scheduling expansions.</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/khushi08567/FitAIX" target="_blank" class="project-link" style="width: auto; padding: 0 15px; display: flex; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- CASE STUDY: ADITYA-DRISHTI -->
+        <div class="case-card glass reveal">
+          <div class="case-card-header">
+            <div>
+              <span class="tag">Python</span>
+              <span class="tag pink">PyTorch</span>
+              <span class="tag purple">Astropy</span>
+              <span class="tag">CNN-BiLSTM</span>
+            </div>
+            <div class="case-card-icon">☀️</div>
+          </div>
+          <div>
+            <h3 class="case-card-title">Aditya-Drishti — Solar Flare Forecasting</h3>
+            <p class="case-section-subtitle">Problem</p>
+            <p class="project-desc">Solar flares disrupt satellite communications, but predicting them from noisy cross-modal solar instrument datasets (Aditya-L1 SoLEXS & HEL1OS) is a major scientific challenge.</p>
+            
+            <p class="case-section-subtitle">What Was Built & Her Contribution</p>
+            <p class="project-desc">Proposed a dual-encoder CNN-BiLSTM architecture utilizing Multi-Head Attention mechanisms. Integrated Astropy to process raw solar telemetry, implementing a physics-informed training loss (based on the Neupert effect) to improve confidence bounds in flare probability estimation.</p>
+            
+            <p class="case-section-subtitle">Specific Metric / Impact</p>
+            <p class="project-desc"><strong>ISRO Hackathon Problem Statement 15:</strong> Built a novel deep learning framework to handle uncertainty-aware solar event prediction.</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/khushi08567/Aditya-Drishti" target="_blank" class="project-link" style="width: auto; padding: 0 15px; display: flex; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- CASE STUDY: MEDCARE HMS -->
+        <div class="case-card glass reveal">
+          <div class="case-card-header">
+            <div>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">React</span>
+              <span class="tag">Speech-to-Text</span>
+              <span class="tag purple">Computer Vision</span>
+            </div>
+            <div class="case-card-icon">🏥</div>
+          </div>
+          <div>
+            <h3 class="case-card-title">MedCare HMS — Healthcare Automation</h3>
+            <p class="case-section-subtitle">Problem</p>
+            <p class="project-desc">Clinical workflows suffer from excessive manual overhead in medical billing coding and patient diagnostics, leading to delays and administrative errors.</p>
+            
+            <p class="case-section-subtitle">What Was Built & Her Contribution</p>
+            <p class="project-desc">Built a comprehensive healthcare management system integrating generative AI and computer vision. Developed speech-to-text clinical dictation module that automatically generates medical billing codes. Designed a secure, 6-role RBAC layout and engineered a robust 14-endpoint REST API with real-time IoT vital telemetry and logging.</p>
+            
+            <p class="case-section-subtitle">Specific Metric / Impact</p>
+            <p class="project-desc"><strong>System Coverage:</strong> 14 secure REST endpoints and 6 core stakeholder roles (doctors, billing, admin) fully simulated.</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/khushi08567/MedCare-HMS" target="_blank" class="project-link" style="width: auto; padding: 0 15px; display: flex; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- CASE STUDY: FEDERATED IDS -->
+        <div class="case-card glass reveal">
+          <div class="case-card-header">
+            <div>
+              <span class="tag">Python</span>
+              <span class="tag pink">TensorFlow</span>
+              <span class="tag purple">Flower</span>
+              <span class="tag">CNN-BiLSTM</span>
+            </div>
+            <div class="case-card-icon">🛡️</div>
+          </div>
+          <div>
+            <h3 class="case-card-title">Federated Learning-Based IDS for IoT Networks</h3>
+            <p class="case-section-subtitle">Problem</p>
+            <p class="project-desc">IoT networks are highly vulnerable to cyber threats, but centralized intrusion detection models require transferring user telemetry, violating privacy standards.</p>
+            
+            <p class="case-section-subtitle">What Was Built & Her Contribution</p>
+            <p class="project-desc">Designed a decentralized, privacy-preserving intrusion detection system. Built a hybrid CNN-BiLSTM architecture with Multi-Head Attention, utilizing Flower framework for local model training across nodes without centralizing raw packet logs.</p>
+            
+            <p class="case-section-subtitle">Specific Metric / Impact</p>
+            <p class="project-desc"><strong>Top 15 Nationally:</strong> Ranked in the Top 15 teams (Stage 1) in the NCIIPC Startup India AI Grand Challenge (AIGC 2025–26).</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/khushi08567/Federated-IDS" target="_blank" class="project-link" style="width: auto; padding: 0 15px; display: flex; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ALL PROJECTS FILTER GRID -->
       <div class="section-header reveal">
-        <span class="section-label">All Projects</span>
-        <h2 class="section-title">What I've <span class="gradient-text">Built</span></h2>
+        <span class="section-label">Browse All Work</span>
+        <h2 class="section-title">Academic &amp; <span class="gradient-text">Minor Projects</span></h2>
         <div class="divider"></div>
+      </div>
+
+      <div class="filter-tabs reveal">
+        <button class="filter-tab active" onclick="filterProjects('all')">All Work</button>
+        <button class="filter-tab" onclick="filterProjects('ai-ml')">AI / Machine Learning</button>
+        <button class="filter-tab" onclick="filterProjects('full-stack')">Web / Full Stack</button>
+        <button class="filter-tab" onclick="filterProjects('minor')">Minor Academic Projects</button>
       </div>
 
       <div class="projects-grid">
-
-        <div class="project-card glass reveal" data-delay="0">
+        
+        <!-- PROJECT: YOLO -->
+        <div class="project-card glass reveal" data-category="ai-ml">
           <div class="project-header">
-            <div class="project-icon">🛡️</div>
+            <div style="font-size: 1.5rem;">👁️</div>
             <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               </a>
             </div>
           </div>
           <div class="project-body">
-            <div class="featured-banner">⭐ Minor Project</div>
-            <h3 class="project-title">Federated Learning for Smart IoT with Intrusion Detection</h3>
-            <p class="project-desc">Developed a decentralized ML-based IDS for smart IoT networks. Used Federated Learning for privacy-preserving collaborative training focused on cybersecurity for smart energy environments.</p>
-            <div class="project-tags">
-              <span class="tag">Federated Learning</span>
-              <span class="tag purple">IoT Security</span>
-              <span class="tag pink">IDS</span>
+            <!-- Screen/GIF on hover -->
+            <div class="project-visual-wrapper">
+              <div class="visual-fallback">YOLO Object Detection</div>
             </div>
-          </div>
-        </div>
-
-        <div class="project-card glass reveal" data-delay="100">
-          <div class="project-header">
-            <div class="project-icon">👁️</div>
-            <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Real-Time Object Detection using YOLO</h3>
-            <p class="project-desc">Built an object detection model using YOLO architecture. Applied real-world image detection with bounding boxes and multi-class classification on live video streams.</p>
-            <div class="project-tags">
-              <span class="tag">Deep Learning</span>
-              <span class="tag purple">YOLO</span>
-              <span class="tag">Computer Vision</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card glass reveal" data-delay="200">
-          <div class="project-header">
-            <div class="project-icon">❤️</div>
-            <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Life Expectancy Prediction Model</h3>
-            <p class="project-desc">Built ML models to predict life expectancy using healthcare and socio-economic datasets. Applied data preprocessing, regression models, and evaluation metrics for accuracy analysis.</p>
-            <div class="project-tags">
-              <span class="tag">Machine Learning</span>
-              <span class="tag purple">Regression</span>
-              <span class="tag pink">Healthcare</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card glass reveal" data-delay="0">
-          <div class="project-header">
-            <div class="project-icon">🌿</div>
-            <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title">Environmental Volunteer Finder Application</h3>
-            <p class="project-desc">A Python-based application connecting users with environmental NGOs and volunteering opportunities. Features include search, registration, and participation tracking.</p>
+            <h3 class="project-title">Real-Time Object Detection</h3>
+            <p class="project-desc">Developed a high-speed computer vision model to detect and classify multi-class objects in real-time video streams, applying model optimizations to maintain frame-rate performance.</p>
             <div class="project-tags">
               <span class="tag">Python</span>
-              <span class="tag purple">Social Impact</span>
+              <span class="tag purple">OpenCV</span>
+              <span class="tag pink">YOLO</span>
             </div>
           </div>
         </div>
 
-        <div class="project-card glass reveal" data-delay="100">
+        <!-- PROJECT: LIFE EXPECTANCY -->
+        <div class="project-card glass reveal" data-category="ai-ml">
           <div class="project-header">
-            <div class="project-icon">🤖</div>
+            <div style="font-size: 1.5rem;">📊</div>
             <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               </a>
             </div>
           </div>
           <div class="project-body">
-            <h3 class="project-title">Database Interface for LabVIEW Robotics Control</h3>
-            <p class="project-desc">Designed a database-driven interface for robotics control systems using DBMS concepts. Improved structured data handling and control process efficiency.</p>
+            <div class="project-visual-wrapper">
+              <div class="visual-fallback">Regression Modeling</div>
+            </div>
+            <h3 class="project-title">Life Expectancy Prediction</h3>
+            <p class="project-desc">Conducted exploratory data analysis and feature engineering on global health datasets, then trained and evaluated regression algorithms to predict life expectancy trends.</p>
             <div class="project-tags">
-              <span class="tag">DBMS</span>
-              <span class="tag purple">Robotics</span>
-              <span class="tag">SQL</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag purple">Pandas</span>
+              <span class="tag">NumPy</span>
             </div>
           </div>
         </div>
 
-        <div class="project-card glass reveal" data-delay="200">
+        <!-- PROJECT: VOLUNTEER FINDER -->
+        <div class="project-card glass reveal" data-category="minor">
           <div class="project-header">
-            <div class="project-icon">📚</div>
+            <div style="font-size: 1.5rem;">🌿</div>
             <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               </a>
             </div>
           </div>
           <div class="project-body">
+            <div class="project-visual-wrapper">
+              <div class="visual-fallback">NGO Volunteers</div>
+            </div>
+            <h3 class="project-title">Volunteer Finder Application</h3>
+            <p class="project-desc">A Python application connecting community volunteers with NGOs. Features keyword mapping, user profiles, and registration tracking modules.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag purple">Tkinter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT: LABVIEW ROBOTICS -->
+        <div class="project-card glass reveal" data-category="minor">
+          <div class="project-header">
+            <div style="font-size: 1.5rem;">🤖</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-visual-wrapper">
+              <div class="visual-fallback">LabVIEW DBMS Interface</div>
+            </div>
+            <h3 class="project-title">DBMS Interface for LabVIEW Control</h3>
+            <p class="project-desc">Designed a database-driven telemetry and control logging layer for robotics control systems. Improved relational query latencies for system variables.</p>
+            <div class="project-tags">
+              <span class="tag">SQL</span>
+              <span class="tag purple">DBMS</span>
+              <span class="tag">LabVIEW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT: LIBRARY SYSTEM -->
+        <div class="project-card glass reveal" data-category="minor">
+          <div class="project-header">
+            <div style="font-size: 1.5rem;">📚</div>
+            <div class="project-links">
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-visual-wrapper">
+              <div class="visual-fallback">OOP Management</div>
+            </div>
             <h3 class="project-title">Library Management System</h3>
-            <p class="project-desc">Developed a complete library system using Python OOP principles including issue/return books, user records management, and fine calculation module.</p>
+            <p class="project-desc">Implemented a terminal library book issue system utilizing Python object-oriented programming, data serialization, and fine calculations.</p>
             <div class="project-tags">
               <span class="tag">Python</span>
               <span class="tag purple">OOP</span>
@@ -443,21 +930,26 @@
           </div>
         </div>
 
-        <div class="project-card glass reveal" data-delay="0">
+        <!-- PROJECT: ATTENDANCE SYSTEM -->
+        <div class="project-card glass reveal" data-category="full-stack">
           <div class="project-header">
-            <div class="project-icon">🕐</div>
+            <div style="font-size: 1.5rem;">🕐</div>
             <div class="project-links">
-              <a href="https://github.com/khushi08567" target="_blank" class="project-link" title="GitHub">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <a href="https://github.com/khushi08567" target="_blank" class="project-link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               </a>
             </div>
           </div>
           <div class="project-body">
+            <div class="project-visual-wrapper">
+              <div class="visual-fallback">SDLC Rapid Dev</div>
+            </div>
             <h3 class="project-title">Employee Attendance System</h3>
-            <p class="project-desc">Designed an attendance management system using rapid development methodologies. Focused on requirement analysis, UI planning, testing, and deployment workflow.</p>
+            <p class="project-desc">Designed an attendance tracker using rapid prototyping. Focused on UI requirements mapping and user verification flows.</p>
             <div class="project-tags">
-              <span class="tag">Software Engineering</span>
-              <span class="tag purple">SDLC</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag purple">JS</span>
+              <span class="tag pink">Rapid Dev</span>
             </div>
           </div>
         </div>
@@ -472,61 +964,131 @@
           <div class="divider"></div>
         </div>
         <div class="certs-grid">
+          
           <div class="cert-card glass reveal" data-delay="0">
             <div class="cert-icon">🏆</div>
             <div>
-              <div class="cert-title">NCIIPC AI Grand Challenge Qualifier</div>
-              <div class="cert-org">IIT Delhi AI Dev Program</div>
-              <div class="cert-date">National Level • Cybersecurity & Responsible AI</div>
+              <div class="cert-title">Top 15 Nationally — AIGC 2025–26</div>
+              <div class="cert-org">NCIIPC Startup India AI Grand Challenge</div>
+              <div class="cert-date">Under PS02 Phishing Detection (NTRO, DPIIT, FITT IIT Delhi)</div>
             </div>
           </div>
-          <div class="cert-card glass reveal" data-delay="80">
+
+          <div class="cert-card glass reveal" data-delay="60">
+            <div class="cert-icon">☀️</div>
+            <div>
+              <div class="cert-title">ISRO Bharatiya Antariksh Hackathon 2026</div>
+              <div class="cert-org">ISRO</div>
+              <div class="cert-date">Designed Aditya-Drishti forecasting system for PS15</div>
+            </div>
+          </div>
+
+          <div class="cert-card glass reveal" data-delay="120">
             <div class="cert-icon">☁️</div>
             <div>
-              <div class="cert-title">Cloud Computing using Microsoft Azure</div>
-              <div class="cert-org">Cognizance, IIT Roorkee</div>
-              <div class="cert-date">Mar 2024 • Azure tools & cloud infrastructure</div>
+              <div class="cert-title">Microsoft AI-300 Training Path</div>
+              <div class="cert-org">Microsoft Learn</div>
+              <div class="cert-date">Machine Learning Operations (MLOps) Associate modules</div>
             </div>
           </div>
-          <div class="cert-card glass reveal" data-delay="160">
-            <div class="cert-icon">⛓️</div>
-            <div>
-              <div class="cert-title">Blockchain Technology by Avalanche</div>
-              <div class="cert-org">Cognizance, IIT Roorkee</div>
-              <div class="cert-date">Mar 2024 • Smart contracts & dApps</div>
-            </div>
-          </div>
-          <div class="cert-card glass reveal" data-delay="240">
-            <div class="cert-icon">🤖</div>
-            <div>
-              <div class="cert-title">Be10x AI Tools Accelerator Program</div>
-              <div class="cert-org">Be10x</div>
-              <div class="cert-date">ChatGPT, Gemini, prompt engineering</div>
-            </div>
-          </div>
-          <div class="cert-card glass reveal" data-delay="320">
+
+          <div class="cert-card glass reveal" data-delay="180">
             <div class="cert-icon">🌐</div>
             <div>
-              <div class="cert-title">WordPress Web Development using AI Tools</div>
-              <div class="cert-org">Udemy</div>
-              <div class="cert-date">Website design, SEO, AI-assisted development</div>
+              <div class="cert-title">Cloud Computing with Azure Workshop</div>
+              <div class="cert-org">Cognizance, IIT Roorkee</div>
+              <div class="cert-date">Completed hands-on Azure tools training</div>
             </div>
           </div>
+
+          <div class="cert-card glass reveal" data-delay="240">
+            <div class="cert-icon">⛓️</div>
+            <div>
+              <div class="cert-title">Avalanche Blockchain Workshop</div>
+              <div class="cert-org">Cognizance, IIT Roorkee</div>
+              <div class="cert-date">Smart contracts & decentralized applications</div>
+            </div>
+          </div>
+
+          <div class="cert-card glass reveal" data-delay="300">
+            <div class="cert-icon">🤖</div>
+            <div>
+              <div class="cert-title">AI Tools Accelerator Program</div>
+              <div class="cert-org">Be10x</div>
+              <div class="cert-date">Completed modules on prompt engineering & AI tools</div>
+            </div>
+          </div>
+
         </div>
       </div>
 
     </div>
   </div>
 
+  <!-- FOOTER -->
   <footer>
-    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <p>© 2026 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script>
+    // Toggle between before/after views for Syncra sidebar story
+    function toggleSidebarView(view) {
+      const beforeBtn = document.querySelector('.sidebar-toggle-btns button:nth-child(1)');
+      const afterBtn = document.querySelector('.sidebar-toggle-btns button:nth-child(2)');
+      const beforeView = document.getElementById('sidebar-before');
+      const afterView = document.getElementById('sidebar-after');
+
+      if (view === 'before') {
+        beforeBtn.classList.add('active');
+        afterBtn.classList.remove('active');
+        beforeView.classList.add('active');
+        afterView.classList.remove('active');
+      } else {
+        beforeBtn.classList.remove('active');
+        afterBtn.classList.add('active');
+        beforeView.classList.remove('active');
+        afterView.classList.add('active');
+      }
+    }
+
+    // Filter projects grid
+    function filterProjects(category) {
+      // Toggle active button class
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(tab => {
+        if (tab.getAttribute('onclick').includes(category)) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+
+      // Filter cards
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'scale(1)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 300);
+        }
+      });
+    }
+  </script>
 </body>
 </html>

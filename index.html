@@ -282,15 +282,20 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <a href="index.html" class="nav-logo">KP.</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="resume.pdf" download class="btn btn-outline nav-resume-btn">Resume 📥</a>
+      <button class="theme-toggle" aria-label="Toggle Theme"></button>
+    </div>
     <button class="nav-hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
-    </ul>
   </nav>
 
   <div class="page-wrapper">
@@ -308,7 +313,7 @@
           </h1>
           <div class="hero-role gradient-text" id="typewriter"></div>
           <p class="hero-desc">
-            B.Tech CSE (AI & ML) student at UPES Dehradun with hands-on experience in Machine Learning, Deep Learning, Federated Learning & Cybersecurity Research. Qualified for NCIIPC AI Grand Challenge at IIT Delhi.
+            I engineer secure, production-grade machine learning pipelines and full-stack solutions to bridge the gap between AI research and industry.
           </p>
           <div class="hero-btns">
             <a href="projects.html" class="btn btn-primary">
@@ -345,20 +350,20 @@
     <section class="stats-section">
       <div class="stats-grid">
         <div class="stat-card glass reveal" data-delay="0">
-          <div class="stat-number"><span class="counter" data-target="8" data-suffix="+">0+</span></div>
-          <div class="stat-label">Projects Built</div>
+          <div class="stat-number"><span class="counter" data-target="15" data-suffix="">0</span></div>
+          <div class="stat-label">Modules Shipped (Syncra)</div>
         </div>
         <div class="stat-card glass reveal" data-delay="100">
-          <div class="stat-number"><span class="counter" data-target="3" data-suffix="+">0+</span></div>
-          <div class="stat-label">Internships</div>
+          <div class="stat-number"><span class="counter" data-prefix="Top " data-target="15" data-suffix="">0</span></div>
+          <div class="stat-label">National Rank (AIGC)</div>
         </div>
         <div class="stat-card glass reveal" data-delay="200">
-          <div class="stat-number"><span class="counter" data-target="5" data-suffix="+">0+</span></div>
-          <div class="stat-label">Certifications</div>
+          <div class="stat-number"><span class="counter" data-target="3" data-suffix="+">0+</span></div>
+          <div class="stat-label">Production Deployments</div>
         </div>
         <div class="stat-card glass reveal" data-delay="300">
-          <div class="stat-number"><span class="counter" data-target="1" data-suffix="">0</span></div>
-          <div class="stat-label">Research Paper</div>
+          <div class="stat-number"><span class="counter" data-target="6" data-suffix="+">0+</span></div>
+          <div class="stat-label">AI & MLOps Credentials</div>
         </div>
       </div>
     </section>
@@ -367,27 +372,71 @@
     <section class="highlights-section">
       <div style="max-width:1200px; margin:0 auto;">
         <div class="section-header reveal">
-          <span class="section-label">What I Do</span>
-          <h2 class="section-title">Areas of Expertise</h2>
+          <span class="section-label">What I Build</span>
+          <h2 class="section-title">Areas of <span class="gradient-text">Expertise</span></h2>
           <div class="divider"></div>
-          <p class="section-subtitle">Passionate about building intelligent systems that solve real-world problems.</p>
+          <p class="section-subtitle">AI/ML-primary, full-stack as supporting strength — engineering systems that are secure, scalable, and research-backed.</p>
         </div>
         <div class="highlights-grid">
           <div class="highlight-card glass reveal" data-delay="0">
-            <div class="highlight-icon">🤖</div>
-            <h3>Machine Learning & AI</h3>
-            <p>Building predictive models, working with ML pipelines, and exploring deep learning architectures including YOLO and federated systems.</p>
+            <div class="highlight-icon">🧠</div>
+            <h3>AI & Machine Learning Engineering</h3>
+            <p>Designing production-ready ML pipelines — from CNN-BiLSTM architectures for solar flare forecasting to Federated Learning-based IDS for IoT security. Top 15 nationally (AIGC 2025–26).</p>
           </div>
           <div class="highlight-card glass reveal" data-delay="120">
-            <div class="highlight-icon purple">🛡️</div>
-            <h3>Cybersecurity Research</h3>
-            <p>Researching adversarial machine learning threats, intrusion detection systems, and privacy-preserving AI for smart IoT environments.</p>
+            <div class="highlight-icon purple">⚙️</div>
+            <h3>Full-Stack Systems & MERN</h3>
+            <p>Architecting complex enterprise platforms (Syncra: 15 modules, 6-role RBAC, Redis caching, AI Ops) and healthcare automation backends with 14-endpoint APIs — all deployed on Vercel/Render.</p>
           </div>
           <div class="highlight-card glass reveal" data-delay="240">
-            <div class="highlight-icon pink">📊</div>
-            <h3>Data & Dashboard Analytics</h3>
-            <p>Creating actionable dashboards with MS Excel, working with datasets for insights, and managing structured data for operational decision-making.</p>
+            <div class="highlight-icon pink">🎯</div>
+            <h3>System Design & Security</h3>
+            <p>Thinking in architectures — JWT-gated API gateways, claim-based dynamic routing, privacy-preserving Federated Learning pipelines, and MLOps deployment strategies that go beyond tutorials.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI GAME SECTION -->
+    <section class="game-section reveal" style="padding: 80px 6%; background: rgba(0,212,255,0.01); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
+      <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <div class="section-header">
+          <span class="section-label">Interactive AI Challenge</span>
+          <h2 class="section-title">Are you an <span class="gradient-text">AI Phishing Defender?</span></h2>
+          <div class="divider" style="margin: 14px auto 26px;"></div>
+          <p class="section-subtitle" style="margin: 0 auto;">Test your cybersecurity reflexes. Can you spot the phishing attempts that Khushi's national award-winning AIGC system catches?</p>
+        </div>
+
+        <div class="game-card glass" style="padding: 30px; border-radius: 16px; min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+          
+          <div id="game-intro">
+            <h3 style="font-family: 'Syne', sans-serif; color: var(--text-primary); margin-bottom: 18px; font-size: 1.15rem;">Analyze the incoming alerts and classify them correctly.</h3>
+            <button class="btn btn-primary" onclick="startGame()">Start Challenge</button>
+          </div>
+
+          <div id="game-play" style="display: none; width: 100%;">
+            <div style="display: flex; justify-content: space-between; width: 100%; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">
+              <span id="game-round">Round 1 of 3</span>
+              <span id="game-score">Score: 0</span>
+            </div>
+            
+            <div id="game-alert-box" style="background: rgba(6,6,15,0.8); border: 1px solid var(--glass-border); border-radius: 8px; padding: 20px; font-family: monospace; font-size: 0.85rem; text-align: left; color: var(--accent-cyan); margin-bottom: 20px; min-height: 90px; word-break: break-all; line-height: 1.6;">
+              <!-- Alert text -->
+            </div>
+
+            <div style="display: flex; gap: 15px; width: 100%;">
+              <button class="btn btn-outline" style="flex: 1; border-color: #ef4444; color: #ef4444;" onclick="chooseAction('phishing')">⚠️ Phishing</button>
+              <button class="btn btn-outline" style="flex: 1; border-color: #22c55e; color: #22c55e;" onclick="chooseAction('safe')">✅ Safe / Legitimate</button>
+            </div>
+          </div>
+
+          <div id="game-result" style="display: none; text-align: center;">
+            <div id="game-result-icon" style="font-size: 3rem; margin-bottom: 15px;">🏆</div>
+            <h3 id="game-result-title" style="font-family: 'Syne', sans-serif; color: var(--text-primary); margin-bottom: 10px;">Security Analyst Level</h3>
+            <p id="game-result-desc" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; max-width: 500px; line-height: 1.6;"></p>
+            <button class="btn btn-primary" onclick="startGame()">Play Again</button>
+          </div>
+
         </div>
       </div>
     </section>
@@ -396,10 +445,11 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2025 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
+    <p>© 2026 <span>Khushi Pathak</span>. Designed with ❤️ and code.</p>
     <div class="footer-links">
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a>
     </div>
   </footer>
@@ -407,7 +457,7 @@
   <script src="js/script.js"></script>
   <script>
     // Typewriter for roles
-    const roles = ['AI & ML Developer', 'Deep Learning Enthusiast', 'Cybersecurity Researcher', 'Data Analyst'];
+    const roles = ['AI & ML Engineer', 'MERN Stack Developer', 'Deep Learning Enthusiast', 'Cybersecurity Researcher'];
     let roleIdx = 0;
     const tw = document.getElementById('typewriter');
     function nextRole() {
@@ -419,6 +469,80 @@
       });
     }
     window.addEventListener('load', nextRole);
+
+    // ===== CYBER CHALLENGE GAME =====
+    const alerts = [
+      {
+        text: "ALERT SENDER: noreply@secure-bank-login.com\nMESSAGE: [Action Required] Unusual login attempt detected from IP: 198.162.1.200. Secure your account now at http://secure-bank-account-verify.org/login",
+        type: "phishing"
+      },
+      {
+        text: "ALERT SENDER: billing@google.com\nMESSAGE: Your monthly Google Cloud Platform invoice is ready. View details dynamically on the console at https://console.cloud.google.com/billing",
+        type: "safe"
+      },
+      {
+        text: "ALERT SENDER: hr-support@syncra-workforce.co\nMESSAGE: System Claim Notice: Gating middleware update requires claim re-authentication. Login immediately at http://syncra-rbac-update.info/auth",
+        type: "phishing"
+      }
+    ];
+
+    let currentRound = 0;
+    let score = 0;
+
+    function startGame() {
+      currentRound = 0;
+      score = 0;
+      document.getElementById('game-intro').style.display = 'none';
+      document.getElementById('game-result').style.display = 'none';
+      document.getElementById('game-play').style.display = 'block';
+      showNextAlert();
+    }
+
+    function showNextAlert() {
+      document.getElementById('game-round').textContent = `Round ${currentRound + 1} of 3`;
+      document.getElementById('game-score').textContent = `Score: ${score}`;
+      document.getElementById('game-alert-box').textContent = alerts[currentRound].text;
+    }
+
+    function chooseAction(choice) {
+      const isCorrect = choice === alerts[currentRound].type;
+      if (isCorrect) {
+        score += 10;
+      } else {
+        score -= 5;
+      }
+      
+      currentRound++;
+      if (currentRound < 3) {
+        showNextAlert();
+      } else {
+        endGame();
+      }
+    }
+
+    function endGame() {
+      document.getElementById('game-play').style.display = 'none';
+      const resultDiv = document.getElementById('game-result');
+      const icon = document.getElementById('game-result-icon');
+      const title = document.getElementById('game-result-title');
+      const desc = document.getElementById('game-result-desc');
+      
+      resultDiv.style.display = 'block';
+      
+      if (score === 30) {
+        icon.textContent = '🏆';
+        title.textContent = 'Expert AI Defender Status!';
+        desc.textContent = `Perfect Score: 30/30. You successfully identified all threats, matching the detection precision of Khushi's Top 15 national AIGC system. Ready to hire?`;
+      } else if (score > 0) {
+        icon.textContent = '🛡️';
+        title.textContent = 'Junior Security Analyst';
+        desc.textContent = `Score: ${score}/30. Good reflexes! You caught some threats, but a few slipped past. Re-authenticate claims and try again!`;
+      } else {
+        icon.textContent = '⚠️';
+        title.textContent = 'System Compromised!';
+        desc.textContent = `Score: ${score}/30. Critical failure. You fell for phishing lures. Better review Khushi's Federated Learning IDS for security architectures!`;
+      }
+    }
   </script>
 </body>
 </html>
