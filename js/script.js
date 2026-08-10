@@ -21,7 +21,7 @@
       this.speedX = (Math.random() - 0.5) * 0.3;
       this.speedY = (Math.random() - 0.5) * 0.3;
       this.opacity = Math.random() * 0.5 + 0.1;
-      this.color = Math.random() > 0.5 ? '0, 212, 255' : '139, 92, 246';
+      this.color = Math.random() > 0.5 ? '91, 79, 232' : '124, 114, 240';
     }
     update() {
       this.x += this.speedX;
@@ -48,7 +48,7 @@
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - dist / 120)})`;
+          ctx.strokeStyle = `rgba(91, 79, 232, ${0.07 * (1 - dist / 120)})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
@@ -160,7 +160,7 @@ function initCounters() {
   const cursor = document.createElement('div');
   cursor.style.cssText = `
     position: fixed; width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(91,79,232,0.05) 0%, transparent 70%);
     border-radius: 50%; pointer-events: none; z-index: 0;
     transform: translate(-50%, -50%); transition: left 0.3s ease, top 0.3s ease;
   `;
@@ -172,28 +172,24 @@ function initCounters() {
 })();
 
 // ===== THEME TOGGLE =====
+// Default = light (warm beige). dark-theme class = dark mode.
 function initTheme() {
   const toggleBtn = document.querySelector('.theme-toggle');
   if (!toggleBtn) return;
-  
-  const currentTheme = localStorage.getItem('theme');
-  if (currentTheme === 'light') {
-    document.body.classList.add('light-theme');
-    toggleBtn.innerHTML = '🌙';
+
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    document.body.classList.add('dark-theme');
+    toggleBtn.innerHTML = '☀️';  // sun = switch to light
   } else {
-    toggleBtn.innerHTML = '☀️';
+    document.body.classList.remove('dark-theme');
+    toggleBtn.innerHTML = '🌙';  // moon = switch to dark
   }
 
   toggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('light-theme');
-    let theme = 'dark';
-    if (document.body.classList.contains('light-theme')) {
-      theme = 'light';
-      toggleBtn.innerHTML = '🌙';
-    } else {
-      toggleBtn.innerHTML = '☀️';
-    }
-    localStorage.setItem('theme', theme);
+    const isDark = document.body.classList.toggle('dark-theme');
+    toggleBtn.innerHTML = isDark ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
   });
 }
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -28,7 +28,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(to right, rgba(255,255,255,0.1), transparent);
+      background: linear-gradient(to right, var(--glass-border), transparent);
     }
 
     /* DEEP CASE STUDY - SYNCRA */
@@ -63,7 +63,7 @@
 
     .case-section-subtitle {
       font-weight: 700;
-      color: var(--accent-cyan);
+      color: var(--accent);
       font-size: 0.78rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -98,7 +98,7 @@
       position: absolute;
       left: 0;
       top: 2px;
-      color: var(--accent-cyan);
+      color: var(--accent);
       font-size: 0.8rem;
     }
 
@@ -107,8 +107,8 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 15px;
       margin-top: 24px;
-      background: rgba(0,212,255,0.03);
-      border: 1px solid rgba(0,212,255,0.1);
+      background: rgba(91,79,232,0.03);
+      border: 1px solid rgba(91,79,232,0.10);
       border-radius: 12px;
       padding: 16px;
     }
@@ -121,7 +121,7 @@
       font-family: 'Syne', sans-serif;
       font-size: 1.4rem;
       font-weight: 800;
-      color: var(--accent-cyan);
+      color: var(--accent);
     }
 
     .metric-lbl {
@@ -176,21 +176,21 @@
     }
 
     .arch-node.highlight-cyan {
-      border-color: var(--accent-cyan);
-      background: rgba(0,212,255,0.05);
-      box-shadow: 0 0 15px rgba(0,212,255,0.15);
+      border-color: var(--accent);
+      background: rgba(91,79,232,0.06);
+      box-shadow: 0 0 15px rgba(91,79,232,0.15);
     }
 
     .arch-node.highlight-purple {
-      border-color: var(--accent-purple);
-      background: rgba(139,92,246,0.05);
-      box-shadow: 0 0 15px rgba(139,92,246,0.15);
+      border-color: var(--accent);
+      background: rgba(91,79,232,0.06);
+      box-shadow: 0 0 15px rgba(91,79,232,0.14);
     }
 
     .arch-node.highlight-pink {
-      border-color: var(--accent-pink);
-      background: rgba(236,72,153,0.05);
-      box-shadow: 0 0 15px rgba(236,72,153,0.15);
+      border-color: var(--accent-pop);
+      background: rgba(124,114,240,0.06);
+      box-shadow: 0 0 15px rgba(124,114,240,0.14);
     }
 
     .arch-arrow {
@@ -244,16 +244,16 @@
     }
 
     .sidebar-toggle-btn.active {
-      background: rgba(0,212,255,0.1);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+      background: rgba(91,79,232,0.10);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .sidebar-view {
       display: none;
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border);
       font-family: monospace;
       font-size: 0.72rem;
       padding: 15px;
@@ -338,14 +338,14 @@
     }
 
     .filter-tab:hover {
-      border-color: rgba(0,212,255,0.3);
+      border-color: rgba(91,79,232,0.25);
       color: var(--text-primary);
     }
 
     .filter-tab.active {
-      background: rgba(0,212,255,0.1);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+      background: rgba(91,79,232,0.10);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .projects-grid {
@@ -429,8 +429,8 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1.3rem;
       flex-shrink: 0;
-      background: rgba(139,92,246,0.1);
-      border: 1px solid rgba(139,92,246,0.2);
+      background: rgba(91,79,232,0.10);
+      border: 1px solid rgba(91,79,232,0.18);
     }
 
     .cert-title {
@@ -444,7 +444,7 @@
 
     .cert-org {
       font-size: 0.78rem;
-      color: var(--accent-purple);
+      color: var(--accent);
       font-weight: 500;
       margin-bottom: 3px;
     }
@@ -496,7 +496,7 @@
       font-family: 'Syne', sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
-      color: var(--accent-cyan);
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 2px;
       opacity: 0.6;
@@ -551,7 +551,7 @@
 
       <!-- FLAGSHIP CASE STUDY: SYNCRA -->
       <h2 class="projects-section-title reveal">⭐ Flagship Project</h2>
-      <div class="syncra-case-study glass reveal" style="border-color: rgba(0,212,255,0.25);">
+      <div class="syncra-case-study glass reveal" style="border-color: rgba(91,79,232,0.22);">
         <div class="syncra-grid">
           
           <!-- Column 1: Details -->

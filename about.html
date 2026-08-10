@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -66,7 +66,7 @@
 
     .profile-role {
       font-size: 0.88rem;
-      color: var(--accent-cyan);
+      color: var(--accent);
       font-weight: 500;
       margin-bottom: 18px;
     }
@@ -100,7 +100,7 @@
       text-decoration: none;
       transition: var(--transition);
     }
-    .profile-detail a:hover { color: var(--accent-cyan); }
+    .profile-detail a:hover { color: var(--accent); }
 
     /* About content */
     .about-bio {
@@ -131,8 +131,8 @@
     .edu-icon {
       width: 44px; height: 44px;
       border-radius: 12px;
-      background: rgba(0,212,255,0.08);
-      border: 1px solid rgba(0,212,255,0.15);
+      background: rgba(91,79,232,0.08);
+      border: 1px solid rgba(91,79,232,0.15);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.3rem;
       flex-shrink: 0;
@@ -148,7 +148,7 @@
 
     .edu-school {
       font-size: 0.85rem;
-      color: var(--accent-cyan);
+      color: var(--accent);
       font-weight: 500;
       margin-bottom: 6px;
     }
@@ -190,18 +190,18 @@
       font-family: 'Syne', sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--accent-cyan);
+      color: var(--accent);
       margin-bottom: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--glass-border);
       padding-bottom: 8px;
     }
 
     .skills-tier-card:nth-child(2) .skills-tier-title {
-      color: var(--accent-purple);
+      color: var(--accent);
     }
 
     .skills-tier-card:nth-child(3) .skills-tier-title {
-      color: var(--accent-pink);
+      color: var(--accent-pop);
     }
 
     .skills-tier-list {
@@ -233,7 +233,7 @@
       position: absolute;
       left: 0; top: 8px; bottom: 0;
       width: 2px;
-      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), transparent);
+      background: linear-gradient(to bottom, var(--accent), var(--accent), transparent);
     }
 
     .timeline-item {
@@ -247,13 +247,13 @@
       left: -28px; top: 6px;
       width: 10px; height: 10px;
       border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .timeline-item:nth-child(2)::before {
-      background: var(--accent-purple);
-      box-shadow: 0 0 10px var(--accent-purple);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .timeline-card {
@@ -271,13 +271,13 @@
 
     .timeline-company {
       font-size: 0.88rem;
-      color: var(--accent-cyan);
+      color: var(--accent);
       font-weight: 500;
       margin-bottom: 8px;
     }
 
     .timeline-item:nth-child(2) .timeline-company {
-      color: var(--accent-purple);
+      color: var(--accent);
     }
 
     .timeline-duration {
@@ -286,9 +286,9 @@
       border-radius: 99px;
       font-size: 0.72rem;
       font-weight: 600;
-      background: rgba(139,92,246,0.1);
-      border: 1px solid rgba(139,92,246,0.2);
-      color: var(--accent-purple);
+      background: rgba(91,79,232,0.10);
+      border: 1px solid rgba(91,79,232,0.18);
+      color: var(--accent);
       margin-bottom: 12px;
     }
 
@@ -311,7 +311,7 @@
       content: '→';
       position: absolute;
       left: 0;
-      color: var(--accent-cyan);
+      color: var(--accent);
       font-size: 0.75rem;
     }
 
